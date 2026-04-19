@@ -1,0 +1,131 @@
+{
+  "name": "prova-vscode",
+  "displayName": "Prova Reasoning Verifier",
+  "description": "Formally verify AI reasoning chains from your editor. Produces a tamper-evident certificate and surfaces the exact step that breaks.",
+  "version": "0.1.0",
+  "publisher": "cobound",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/insinuateai/prova-vscode"
+  },
+  "homepage": "https://prova.cobound.dev",
+  "bugs": {
+    "url": "https://github.com/insinuateai/prova-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "llm",
+    "reasoning",
+    "verification",
+    "chain-of-thought",
+    "claude",
+    "gpt",
+    "formal",
+    "prova"
+  ],
+  "activationEvents": [
+    "onCommand:prova.verifySelection",
+    "onCommand:prova.verifyClipboard",
+    "onCommand:prova.openCertificate",
+    "onCommand:prova.clearDiagnostics",
+    "onCommand:prova.setApiKey"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "prova.verifySelection",
+        "title": "Prova: Verify Selected Reasoning",
+        "category": "Prova"
+      },
+      {
+        "command": "prova.verifyClipboard",
+        "title": "Prova: Verify Clipboard",
+        "category": "Prova"
+      },
+      {
+        "command": "prova.openCertificate",
+        "title": "Prova: Open Last Certificate",
+        "category": "Prova"
+      },
+      {
+        "command": "prova.clearDiagnostics",
+        "title": "Prova: Clear Diagnostics",
+        "category": "Prova"
+      },
+      {
+        "command": "prova.setApiKey",
+        "title": "Prova: Set API Key",
+        "category": "Prova"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "prova.verifySelection",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "prova.verifySelection",
+          "when": "editorHasSelection",
+          "group": "prova@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Prova",
+      "properties": {
+        "prova.apiBaseUrl": {
+          "type": "string",
+          "default": "https://api.prova.cobound.dev",
+          "description": "Prova API base URL. Change this only if you're running a self-hosted instance."
+        },
+        "prova.retain": {
+          "type": "boolean",
+          "default": false,
+          "description": "Store the original reasoning text in the certificate. If false, only a hash is retained."
+        },
+        "prova.domain": {
+          "type": "string",
+          "enum": ["", "medical", "legal", "financial", "code", "general"],
+          "default": "",
+          "description": "Optional domain hint passed to the verifier."
+        },
+        "prova.sourceUrlFromFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pass the active file path as source_url metadata on each verify call."
+        },
+        "prova.openCertificateOnSuccess": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically open the certificate URL in a browser after verification."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
